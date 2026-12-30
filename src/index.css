@@ -1,0 +1,243 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #090909;
+  --bg-secondary: #141414;
+  --accent-gold: #c6a45c;
+  --accent-gold-light: #d6b46a;
+  --text-primary: #f5f1e8;
+  --text-secondary: #a7a39b;
+  --border-subtle: rgba(245, 241, 232, 0.1);
+  --border-gold: rgba(198, 164, 92, 0.35);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    color-scheme: dark;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 164, 92, 0.35) #090909;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #090909;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(198, 164, 92, 0.28);
+    border: 2px solid #090909;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(214, 180, 106, 0.5);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent-gold);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgba(198, 164, 92, 0.28);
+    color: var(--text-primary);
+  }
+}
+
+@layer components {
+  .editorial-container {
+    @apply mx-auto w-full max-w-editorial px-6 sm:px-10 lg:px-14;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-wideLabel text-gold;
+  }
+
+  .section-eyebrow::before {
+    content: '';
+    @apply inline-block h-px w-8 bg-gold/70;
+  }
+
+  .hairline-divider {
+    border-color: var(--border-subtle);
+  }
+
+  .btn-luxury-primary {
+    @apply inline-flex items-center justify-center gap-2.5 border border-gold bg-gold px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-[#090909] transition-all duration-300 ease-luxury hover:border-gold-light hover:bg-gold-light;
+  }
+
+  .btn-luxury-ghost {
+    @apply inline-flex items-center justify-center gap-2.5 border border-ink-primary/20 bg-transparent px-7 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-ink-primary transition-all duration-300 ease-luxury hover:border-gold hover:text-gold-light;
+  }
+
+  .luxury-card {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .luxury-card:hover {
+    border-color: var(--border-gold);
+  }
+
+  .nav-link {
+    @apply relative py-1 text-[11px] font-normal uppercase tracking-[0.2em] text-ink-secondary transition-colors duration-300 ease-luxury hover:text-ink-primary;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-px w-0 bg-gold transition-all duration-300 ease-luxury;
+  }
+
+  .nav-link:hover::after,
+  .nav-link[aria-current='true']::after {
+    @apply w-full;
+  }
+}
+
+/* Subtle editorial entrance reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Gentle subtle hero load animation */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter {
+  opacity: 0;
+  animation: heroFadeUp 800ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-enter-delay-1 {
+  animation-delay: 100ms;
+}
+.hero-enter-delay-2 {
+  animation-delay: 200ms;
+}
+.hero-enter-delay-3 {
+  animation-delay: 300ms;
+}
+.hero-enter-delay-4 {
+  animation-delay: 420ms;
+}
+
+/* Subtle modal entrance */
+@keyframes modalOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-overlay-in {
+  animation: modalOverlayIn 240ms ease-out forwards;
+}
+
+.modal-panel-in {
+  animation: modalPanelIn 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes portfolioCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portfolio-card-in {
+  animation: portfolioCardIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle horizontal scrollbar hiding for tabs on small screens */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle architectural grid texture for editorial plates */
+.editorial-grid-bg {
+  background-image: linear-gradient(rgba(198, 164, 92, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(198, 164, 92, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .hero-enter,
+  .modal-overlay-in,
+  .modal-panel-in,
+  .portfolio-card-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

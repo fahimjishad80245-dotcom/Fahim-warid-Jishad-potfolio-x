@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#090909"/>
+  <rect x="4" y="4" width="56" height="56" stroke="#C6A45C" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="32" y="39" text-anchor="middle" fill="#F5F1E8" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="1.5">FWJ</text>
+  <line x1="20" y1="46" x2="44" y2="46" stroke="#C6A45C" stroke-width="1"/>
+</svg>

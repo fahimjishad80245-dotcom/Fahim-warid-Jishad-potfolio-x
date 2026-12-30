@@ -1,0 +1,5 @@
+# Replace https://your-domain.vercel.app with your live Vercel or custom domain after deployment
+User-agent: *
+Allow: /
+
+Sitemap: https://your-domain.vercel.app/sitemap.xml
